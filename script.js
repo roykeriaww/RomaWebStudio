@@ -1,10 +1,14 @@
 
 // =====================================
-// ROY WEB STUDIO - MAIN JAVASCRIPT
+// ROMA WEB - MAIN JAVASCRIPT
 // =====================================
 
 const WHATSAPP_NUMBER = "601128904157";
 const STORAGE_KEY = "roy_web_products_v1";
+
+// LINK LIVE DEMO
+const RESTAURANT_DEMO_URL =
+  "https://roykeriaww.github.io/dapur-warisan-demo/";
 
 
 // IKON SVG PRODUK ROMA WEB
@@ -65,6 +69,7 @@ function getProducts() {
   }
 }
 
+
 function displayProducts() {
   const productGrid = document.getElementById("productGrid");
 
@@ -79,7 +84,7 @@ function displayProducts() {
 
     const image = document.createElement("div");
     image.className = "product-image";
-   image.innerHTML = getProductIcon(product);
+    image.innerHTML = getProductIcon(product);
 
     const info = document.createElement("div");
     info.className = "product-info";
@@ -94,6 +99,27 @@ function displayProducts() {
     const description = document.createElement("p");
     description.textContent = product.description;
 
+    info.append(category, name, description);
+
+    // BUTANG LIVE DEMO UNTUK WEBSITE RESTORAN
+    const productName = (product.name || "").toLowerCase();
+
+    if (productName.includes("restoran")) {
+      const demoButton = document.createElement("a");
+
+      demoButton.className = "buy-btn";
+      demoButton.textContent = "Lihat Live Demo ↗";
+      demoButton.href = RESTAURANT_DEMO_URL;
+      demoButton.target = "_blank";
+      demoButton.rel = "noopener noreferrer";
+
+      demoButton.style.display = "inline-flex";
+      demoButton.style.textDecoration = "none";
+      demoButton.style.marginTop = "12px";
+
+      info.appendChild(demoButton);
+    }
+
     const bottom = document.createElement("div");
     bottom.className = "product-bottom";
 
@@ -107,11 +133,12 @@ function displayProducts() {
     button.addEventListener("click", () => orderProduct(product.id));
 
     bottom.append(price, button);
-    info.append(category, name, description, bottom);
+    info.append(bottom);
     card.append(image, info);
     productGrid.appendChild(card);
   });
 }
+
 
 function orderProduct(productId) {
   const product = getProducts().find(item => item.id === productId);
@@ -119,7 +146,7 @@ function orderProduct(productId) {
   if (!product) return;
 
   const message =
-    `Hai ROY WEB STUDIO! Saya berminat untuk membeli website.
+    `Hai ROMA WEB! Saya berminat untuk membeli website.
 
 Nama website: ${product.name}
 Harga: RM${Number(product.price).toFixed(2)}
@@ -137,6 +164,7 @@ function openWhatsApp(message) {
 }
 
 
+// TEMPAHAN WEBSITE CUSTOM
 const customButton = document.getElementById("customButton");
 
 if (customButton) {
@@ -144,10 +172,11 @@ if (customButton) {
     event.preventDefault();
 
     openWhatsApp(
-      "Hai ROY WEB STUDIO! Saya berminat untuk menempah website custom."
+      "Hai ROMA WEB! Saya berminat untuk menempah website custom."
     );
   });
 }
 
-displayProducts();
 
+// PAPARKAN PRODUK
+displayProducts();
