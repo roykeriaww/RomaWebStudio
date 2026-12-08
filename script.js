@@ -6,12 +6,62 @@
 const WHATSAPP_NUMBER = "601128904157";
 const STORAGE_KEY = "roy_web_products_v1";
 
-// LINK LIVE DEMO
 const RESTAURANT_DEMO_URL =
   "https://roykeriaww.github.io/dapur-warisan-demo/";
 
+// =====================================
+// KATALOG ASAL ROMA WEB
+// =====================================
 
-// IKON SVG PRODUK ROMA WEB
+const defaultProducts = [
+  {
+    id: "restaurant",
+    name: "Website Restoran",
+    category: "RESTORAN & CAFE",
+    description: "Website profesional untuk restoran, cafe dan perniagaan makanan.",
+    price: 0
+  },
+  {
+    id: "business",
+    name: "Website Syarikat",
+    category: "BUSINESS",
+    description: "Website korporat profesional untuk syarikat dan organisasi.",
+    price: 0
+  },
+  {
+    id: "shop",
+    name: "Website Kedai",
+    category: "ONLINE SHOP",
+    description: "Website moden untuk kedai, produk dan perniagaan anda.",
+    price: 0
+  },
+  {
+    id: "portfolio",
+    name: "Website Portfolio",
+    category: "PORTFOLIO",
+    description: "Paparkan hasil kerja, pengalaman dan identiti profesional anda.",
+    price: 0
+  },
+  {
+    id: "landing",
+    name: "Website Landing Page",
+    category: "LANDING PAGE",
+    description: "Halaman promosi khas untuk produk, servis dan kempen bisnes.",
+    price: 0
+  },
+  {
+    id: "custom",
+    name: "Website Custom",
+    category: "CUSTOM DESIGN",
+    description: "Website eksklusif mengikut idea dan keperluan anda.",
+    price: 0
+  }
+];
+
+// =====================================
+// IKON PRODUK
+// =====================================
+
 function getProductIcon(product) {
   const name = (product.name || "").toLowerCase();
 
@@ -49,7 +99,7 @@ function getProductIcon(product) {
     </svg>`
   };
 
-  if (name.includes("restoran") || name.includes("cafe")) return icons.restaurant;
+  if (name.includes("restoran") || name.includes("restaurant") || name.includes("cafe")) return icons.restaurant;
   if (name.includes("syarikat") || name.includes("business")) return icons.business;
   if (name.includes("shop") || name.includes("kedai")) return icons.shop;
   if (name.includes("portfolio")) return icons.portfolio;
@@ -58,17 +108,35 @@ function getProductIcon(product) {
   return icons.custom;
 }
 
+// =====================================
+// DAPATKAN PRODUK
+// =====================================
 
 function getProducts() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return saved === null ? defaultProducts : JSON.parse(saved);
+
+    if (saved === null) {
+      return defaultProducts;
+    }
+
+    const products = JSON.parse(saved);
+
+    if (!Array.isArray(products) || products.length === 0) {
+      return defaultProducts;
+    }
+
+    return products;
+
   } catch (error) {
     console.error("Gagal membaca katalog:", error);
     return defaultProducts;
   }
 }
 
+// =====================================
+// PAPARKAN KATALOG
+// =====================================
 
 function displayProducts() {
   const productGrid = document.getElementById("productGrid");
@@ -76,6 +144,7 @@ function displayProducts() {
   if (!productGrid) return;
 
   const products = getProducts();
+
   productGrid.innerHTML = "";
 
   products.forEach(product => {
@@ -94,17 +163,19 @@ function displayProducts() {
     category.textContent = product.category || "WEBSITE";
 
     const name = document.createElement("h3");
-    name.textContent = product.name;
+    name.textContent = product.name || "Website";
 
     const description = document.createElement("p");
-    description.textContent = product.description;
+    description.textContent = product.description || "";
 
     info.append(category, name, description);
 
-    // BUTANG LIVE DEMO UNTUK WEBSITE RESTORAN
     const productName = (product.name || "").toLowerCase();
 
-    if (productName.includes("restoran")) {
+    if (
+      productName.includes("restoran") ||
+      productName.includes("restaurant")
+    ) {
       const demoButton = document.createElement("a");
 
       demoButton.className = "buy-btn";
@@ -112,7 +183,6 @@ function displayProducts() {
       demoButton.href = RESTAURANT_DEMO_URL;
       demoButton.target = "_blank";
       demoButton.rel = "noopener noreferrer";
-
       demoButton.style.display = "inline-flex";
       demoButton.style.textDecoration = "none";
       demoButton.style.marginTop = "12px";
@@ -125,20 +195,28 @@ function displayProducts() {
 
     const price = document.createElement("div");
     price.className = "price";
-    price.textContent = "RM" + Number(product.price).toFixed(2);
+    price.textContent =
+      "RM" + Number(product.price || 0).toFixed(2);
 
     const button = document.createElement("button");
     button.className = "buy-btn";
     button.textContent = "Tempah Sekarang ↗";
-    button.addEventListener("click", () => orderProduct(product.id));
+
+    button.addEventListener("click", () => {
+      orderProduct(product.id);
+    });
 
     bottom.append(price, button);
     info.append(bottom);
+
     card.append(image, info);
     productGrid.appendChild(card);
   });
 }
 
+// =====================================
+// TEMPAHAN PRODUK
+// =====================================
 
 function orderProduct(productId) {
   const product = getProducts().find(item => item.id === productId);
@@ -146,25 +224,31 @@ function orderProduct(productId) {
   if (!product) return;
 
   const message =
-    `Hai ROMA WEB! Saya berminat untuk membeli website.
+    `Hai ROMA WEB! Saya berminat untuk menempah website.
 
 Nama website: ${product.name}
-Harga: RM${Number(product.price).toFixed(2)}
+Harga: RM${Number(product.price || 0).toFixed(2)}
 
 Saya ingin membuat tempahan.`;
 
   openWhatsApp(message);
 }
 
+// =====================================
+// WHATSAPP
+// =====================================
 
 function openWhatsApp(message) {
-  const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;
+  const url =
+    `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;
 
   window.location.href = url;
 }
 
-
+// =====================================
 // TEMPAHAN WEBSITE CUSTOM
+// =====================================
+
 const customButton = document.getElementById("customButton");
 
 if (customButton) {
@@ -177,6 +261,8 @@ if (customButton) {
   });
 }
 
+// =====================================
+// PAPARKAN KATALOG
+// =====================================
 
-// PAPARKAN PRODUK
 displayProducts();
