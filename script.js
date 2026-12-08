@@ -10,51 +10,57 @@ const RESTAURANT_DEMO_URL =
   "https://roykeriaww.github.io/dapur-warisan-demo/";
 
 // =====================================
-// KATALOG ASAL ROMA WEB
+// KATALOG ASAL - SAMA SEPERTI ADMIN
 // =====================================
 
 const defaultProducts = [
   {
-    id: "restaurant",
+    id: 1,
     name: "Website Restoran",
-    category: "RESTORAN & CAFE",
-    description: "Website profesional untuk restoran, cafe dan perniagaan makanan.",
-    price: 0
+    category: "FOOD & BEVERAGE",
+    description: "Website profesional untuk restoran.",
+    price: 199,
+    icon: "🍽️"
   },
   {
-    id: "business",
+    id: 2,
     name: "Website Syarikat",
     category: "BUSINESS",
-    description: "Website korporat profesional untuk syarikat dan organisasi.",
-    price: 0
+    description: "Website untuk memperkenalkan syarikat.",
+    price: 299,
+    icon: "🏢"
   },
   {
-    id: "shop",
-    name: "Website Kedai",
-    category: "ONLINE SHOP",
-    description: "Website moden untuk kedai, produk dan perniagaan anda.",
-    price: 0
+    id: 3,
+    name: "Online Shop",
+    category: "E-COMMERCE",
+    description: "Website jualan produk secara online.",
+    price: 399,
+    icon: "🛒"
   },
   {
-    id: "portfolio",
+    id: 4,
     name: "Website Portfolio",
-    category: "PORTFOLIO",
-    description: "Paparkan hasil kerja, pengalaman dan identiti profesional anda.",
-    price: 0
+    category: "PERSONAL",
+    description: "Website portfolio profesional.",
+    price: 149,
+    icon: "💼"
   },
   {
-    id: "landing",
-    name: "Website Landing Page",
+    id: 5,
+    name: "Landing Page",
     category: "LANDING PAGE",
-    description: "Halaman promosi khas untuk produk, servis dan kempen bisnes.",
-    price: 0
+    description: "Landing page untuk promosi bisnes.",
+    price: 129,
+    icon: "🚀"
   },
   {
-    id: "custom",
-    name: "Website Custom",
-    category: "CUSTOM DESIGN",
-    description: "Website eksklusif mengikut idea dan keperluan anda.",
-    price: 0
+    id: 6,
+    name: "Custom Website",
+    category: "CUSTOM",
+    description: "Website mengikut keperluan pelanggan.",
+    price: 499,
+    icon: "💻"
   }
 ];
 
@@ -135,7 +141,7 @@ function getProducts() {
 }
 
 // =====================================
-// PAPARKAN KATALOG
+// PAPARKAN PRODUK
 // =====================================
 
 function displayProducts() {
@@ -163,13 +169,14 @@ function displayProducts() {
     category.textContent = product.category || "WEBSITE";
 
     const name = document.createElement("h3");
-    name.textContent = product.name || "Website";
+    name.textContent = product.name;
 
     const description = document.createElement("p");
-    description.textContent = product.description || "";
+    description.textContent = product.description;
 
     info.append(category, name, description);
 
+    // LIVE DEMO RESTORAN
     const productName = (product.name || "").toLowerCase();
 
     if (
@@ -219,15 +226,17 @@ function displayProducts() {
 // =====================================
 
 function orderProduct(productId) {
-  const product = getProducts().find(item => item.id === productId);
+  const product = getProducts().find(
+    item => String(item.id) === String(productId)
+  );
 
   if (!product) return;
 
   const message =
-    `Hai ROMA WEB! Saya berminat untuk menempah website.
+    `Hai ROMA WEB! Saya berminat untuk membeli website.
 
 Nama website: ${product.name}
-Harga: RM${Number(product.price || 0).toFixed(2)}
+Harga: RM${Number(product.price).toFixed(2)}
 
 Saya ingin membuat tempahan.`;
 
@@ -246,7 +255,7 @@ function openWhatsApp(message) {
 }
 
 // =====================================
-// TEMPAHAN WEBSITE CUSTOM
+// WEBSITE CUSTOM
 // =====================================
 
 const customButton = document.getElementById("customButton");
