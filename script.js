@@ -8,6 +8,8 @@ const STORAGE_KEY = "roy_web_products_v1";
 
 const RESTAURANT_DEMO_URL =
   "https://roykeriaww.github.io/dapur-warisan-demo/";
+  const CONSTRUCTION_DEMO_URL =
+  "https://roykeriaww.github.io/demo-kontraktor/";
 
 // =====================================
 // KATALOG ASAL - SAMA SEPERTI ADMIN
@@ -176,18 +178,34 @@ function displayProducts() {
 
     info.append(category, name, description);
 
-    // LIVE DEMO RESTORAN
+ 
+    // LIVE DEMO WEBSITE
     const productName = (product.name || "").toLowerCase();
+
+    let demoUrl = "";
 
     if (
       productName.includes("restoran") ||
       productName.includes("restaurant")
     ) {
+      demoUrl = RESTAURANT_DEMO_URL;
+    }
+
+    if (
+      productName.includes("syarikat") ||
+      productName.includes("kontraktor") ||
+      productName.includes("construction") ||
+      productName.includes("company")
+    ) {
+      demoUrl = CONSTRUCTION_DEMO_URL;
+    }
+
+    if (demoUrl) {
       const demoButton = document.createElement("a");
 
       demoButton.className = "buy-btn";
       demoButton.textContent = "Lihat Live Demo ↗";
-      demoButton.href = RESTAURANT_DEMO_URL;
+      demoButton.href = demoUrl;
       demoButton.target = "_blank";
       demoButton.rel = "noopener noreferrer";
       demoButton.style.display = "inline-flex";
